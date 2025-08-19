@@ -1,0 +1,20 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix : <http://example.org/memory#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<#MemoryItemMapping>
+    rr:logicalTable [ rr:sqlQuery "SELECT id, user_id, text_content, created_at FROM memory_items" ];
+    rr:subjectMap [ rr:template "http://example.org/memory#MemoryItem/{id}" ; rr:class :MemoryItem ];
+    rr:predicateObjectMap [
+        rr:predicate :forUser ;
+        rr:objectMap [ rr:column "user_id"; rr:datatype xsd:string ]
+    ];
+    rr:predicateObjectMap [
+        rr:predicate :text_content ;
+        rr:objectMap [ rr:column "text_content"; rr:datatype xsd:string ]
+    ];
+    rr:predicateObjectMap [
+        rr:predicate :created_at ;
+        rr:objectMap [ rr:column "created_at"; rr:datatype xsd:dateTime ]
+    ].
+

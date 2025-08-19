@@ -1,0 +1,60 @@
+# docker-compose.yml
+# This file sets up a PostgreSQL database, Ontop, and the FastAPI application.
+
+services:
+  db:
+    image: ankane/pgvector
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: memory_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  ontop:
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile.ontop
+    image: ontop/ontop-endpoint:latest
+    restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./ontop_config/obda:/ontop/obda
+      - ./ontop_config/ontology:/ontop/ontology
+      - ./ontop_config/properties:/ontop/properties
+      - ./ontop_config/jdbc/postgresql-42.7.7.jar:/opt/ontop/jdbc/postgresql-42.7.7.jar
+    environment:
+      ONTOP_ONTOLOGY_FILE: /ontop/ontology/memory.ttl
+      ONTOP_MAPPING_FILE: /ontop/obda/memory.ttl
+      ONTOP_PROPERTIES_FILE: /ontop/properties/ontop.properties
+      # CLASSPATH: /opt/ontop/postgresql-42.7.7.jar
+    depends_on:
+      - db
+    # command: >
+    #   /bin/sh -c "java -cp '/ontop/jdbc/*:/opt/ontop/*' it.unibz.inf.ontop.endpoint.OntopEndpoint --ontology=/ontop/ontology/memory.ttl --mapping=/ontop/obda/memory.ttl --properties=/ontop/properties/ontop.properties"
+    
+
+  app:
+    build: .
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+      - ontop
+    environment:
+      DATABASE_URL: "postgresql+psycopg://user:password@db/memory_db"
+      ONTOP_ENDPOINT_URL: "http://ontop:8080/sparql"
+      # OLLAMA_ENDPOINT_URL must be set externally
+      OLLAMA_ENDPOINT_URL: "http://host.docker.internal:11434"
+    command: >
+      /bin/sh -c "uvicorn memory:app --host 0.0.0.0 --port 8000"
+
+volumes:
+  pgdata:

@@ -1,0 +1,30 @@
+# memory.ttl
+# Ontology for the memory client knowledge graph.
+
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <http://example.org/voc#> .
+
+:MemoryItem a owl:Class ;
+    rdfs:label "Memory Item" ;
+    rdfs:comment "A conceptual class representing a single memory." .
+
+:forUser a owl:DatatypeProperty ;
+    rdfs:label "for user" ;
+    rdfs:comment "The user associated with the memory." ;
+    rdfs:domain :MemoryItem ;
+    rdfs:range xsd:string .
+
+:text_content a owl:DatatypeProperty ;
+    rdfs:label "text content" ;
+    rdfs:comment "The text of the memory." ;
+    rdfs:domain :MemoryItem ;
+    rdfs:range xsd:string .
+
+:created_at a owl:DatatypeProperty ;
+    rdfs:label "created at" ;
+    rdfs:comment "The timestamp when the memory was created." ;
+    rdfs:domain :MemoryItem ;
+    rdfs:range xsd:dateTime .

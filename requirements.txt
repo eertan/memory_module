@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy[asyncio]
+psycopg
+pgvector
+httpx
+python-dotenv
+pydantic
+psycopg[binary,c]

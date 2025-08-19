@@ -1,0 +1,6 @@
+FROM ontop/ontop-endpoint:latest
+
+# Copy the JDBC driver into the image
+COPY ./ontop_config/jdbc/postgresql-42.7.7.jar /opt/ontop/
+
+ENV CLASSPATH=/opt/ontop/postgresql-42.7.7.jar
